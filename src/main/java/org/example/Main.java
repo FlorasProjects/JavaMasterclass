@@ -1,17 +1,27 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/*
+In this kata you are required to, given a string, replace every letter with its position in the alphabet.
+If anything in the text isn't a letter, ignore it and don't return it.
+"a" = 1, "b" = 2, etc.
+*/
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and i changed something so i can push  it"));
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+            System.out.println(alphabetPosition("This is some more text"));
         }
+
+    static String alphabetPosition(String text) {
+        text = text.toLowerCase();
+        String result = "";
+        for(char letter : text.toCharArray()) {
+            if(letter >= 'a' && letter <= 'z') {
+                result += ((int) letter - 'a' + 1) + " ";
+            }
+        }
+        if(result.isEmpty()) {
+            return "";
+        }
+        return result.strip();
     }
 }
